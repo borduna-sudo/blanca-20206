@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 2 – The 30 Key Words</title>
+<style>
+:root{--ink:#17243a;--muted:#66758b;--blue:#2457a6;--blue2:#3976d2;--pale:#eef4fc;--line:#dce5f0;--green:#16794b;--red:#b33a42;--gold:#f2b84b}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(145deg,#edf3fa,#f8fafc 55%,#e9f0f8);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);min-height:100vh;padding:28px 16px}
+.wrap{max-width:820px;margin:0 auto}
+header{text-align:center;margin:10px 0 24px}
+.eyebrow{font-size:.76rem;letter-spacing:.16em;font-weight:800;color:var(--blue);text-transform:uppercase}
+h1{font-size:clamp(2rem,5vw,3rem);margin:9px 0 8px;letter-spacing:-.04em}
+.subtitle{color:var(--muted);margin:0;font-size:1.02rem}
+.panel{background:white;border:1px solid rgba(220,229,240,.9);border-radius:22px;padding:clamp(20px,4vw,34px);box-shadow:0 18px 50px rgba(31,55,88,.09)}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:7px;background:var(--pale);color:var(--blue);border-radius:999px;padding:8px 13px;font-size:.82rem;font-weight:750}
+.score{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.progress-track{height:9px;background:#edf1f6;border-radius:20px;overflow:hidden;margin-bottom:28px}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),#63a0ed);border-radius:20px;transition:width .25s}
+.section{font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:800;margin-bottom:12px}
+h2{font-size:clamp(1.25rem,3vw,1.7rem);line-height:1.35;margin:0 0 22px;letter-spacing:-.02em}
+.mode{font-size:.82rem;color:var(--muted);margin:-8px 0 16px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.option{border:1.5px solid var(--line);border-radius:13px;padding:15px;text-align:left;background:#fff;color:var(--ink);font-size:1rem;font-weight:650;cursor:pointer;transition:.15s}
+.option:hover{border-color:#8eadd9;background:#f8fbff}
+.option.selected{border-color:var(--blue);background:#edf4ff;box-shadow:0 0 0 2px rgba(36,87,166,.08)}
+.option:disabled{cursor:default;opacity:1}
+.answer-row{display:flex;gap:10px;margin-top:8px}
+input{width:100%;min-width:0;border:1.5px solid var(--line);border-radius:13px;padding:15px 16px;font-size:1rem;color:var(--ink);outline:none}
+input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(36,87,166,.1)}
+button.primary,button.secondary{border:0;border-radius:13px;padding:14px 21px;font-size:.96rem;font-weight:800;cursor:pointer;transition:.15s}
+.primary{background:var(--blue);color:white}
+.primary:hover{background:#194787;transform:translateY(-1px)}
+.secondary{background:#edf2f8;color:var(--ink)}
+.secondary:hover{background:#e1e9f3}
+.action-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px}
+.feedback{display:none;margin-top:18px;border-radius:13px;padding:13px 15px;font-weight:650;line-height:1.45}
+.feedback.good{display:block;background:#eaf7f0;color:var(--green)}
+.feedback.bad{display:block;background:#fff0f0;color:var(--red)}
+.hint{color:var(--muted);font-size:.83rem;margin-top:16px}
+#finish{display:none;text-align:center;padding:18px 4px}
+.bigscore{font-size:4rem;font-weight:900;letter-spacing:-.06em;color:var(--blue);margin:8px 0}
+.finish-title{font-size:1.8rem;font-weight:850;margin:10px 0}
+.finish-copy{color:var(--muted);line-height:1.6;max-width:480px;margin:0 auto 24px}
+.footer{text-align:center;color:#8491a3;font-size:.78rem;margin:18px 0 4px}
+@media(max-width:560px){body{padding:18px 11px}.options{grid-template-columns:1fr}.answer-row{flex-direction:column}.action-row{align-items:stretch}.action-row button{flex:1}.panel{border-radius:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">English vocabulary challenge</div>
+  <h1>UNIT 2 – THE 30 KEY WORDS</h1>
+  <p class="subtitle">Mountain adventures · Winter sports · Mountain safety</p>
+</header>
+<main class="panel">
+  <div id="game">
+    <div class="topline">
+      <span class="pill" id="counter">QUESTION 1 / 30</span>
+      <span class="score">⭐ <span id="score">0</span> points</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+    <div class="section" id="category">Mountain climbing and mountaineering</div>
+    <h2 id="definition"></h2>
+    <p class="mode" id="mode"></p>
+    <div id="answerArea"></div>
+    <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+    <div class="action-row">
+      <button class="secondary" id="restart" type="button">Start again</button>
+      <button class="primary" id="check" type="button">Check answer</button>
+      <button class="primary" id="next" type="button" style="display:none">Next question →</button>
+    </div>
+    <p class="hint">Read the definition carefully. Some questions ask you to type the word; others give you four options.</p>
+  </div>
+  <div id="finish">
+    <div class="eyebrow">Challenge completed</div>
+    <div class="finish-title">Well done!</div>
+    <div class="bigscore"><span id="finalScore">0</span><span style="font-size:1.5rem;color:#8290a4"> / 30</span></div>
+    <p class="finish-copy" id="finalMessage"></p>
+    <button class="primary" id="playAgain" type="button">Play again</button>
+  </div>
+</main>
+<div class="footer">UNIT 2 · VOCABULARY PRACTICE</div>
+</div>
+<script>
+const questions = [
+{w:"Harness",c:"Arnès",d:"Equipment worn around the body to attach a rope.",g:0},
+{w:"Carabiner",c:"Mosquetó",d:"A metal ring with an opening gate, used for climbing.",g:0},
+{w:"Crampon",c:"Grampons",d:"Metal spikes attached to boots for walking on ice.",g:0},
+{w:"Ice axe",c:"Piolet",d:"A tool used for climbing and walking on ice and snow.",g:0},
+{w:"Summit",c:"Cim",d:"The highest point of a mountain.",g:0},
+{w:"Glacier",c:"Glacera",d:"A large mass of ice that moves slowly down a mountain.",g:0},
+{w:"Ridge",c:"Carena",d:"A long, narrow line along the top of a mountain.",g:0},
+{w:"Rappel",c:"Ràpel",d:"To descend a steep slope using a rope.",g:0},
+{w:"Bivouac",c:"Bivac",d:"A simple, temporary camp outdoors.",g:0},
+{w:"Acclimatize",c:"Aclimatar-se",d:"To adapt to a new climate or altitude.",g:0},
+{w:"Skiing",c:"Esquí",d:"The sport of moving over snow using skis.",g:1},
+{w:"Snowboarding",c:"Surf de neu",d:"The sport of riding down a snowy slope on a board.",g:1},
+{w:"Cross-country skiing",c:"Esquí de fons",d:"Skiing across flat or gently sloping snowy terrain.",g:1},
+{w:"Downhill skiing",c:"Esquí alpí",d:"Skiing down a mountain slope.",g:1},
+{w:"Ski lift",c:"Remuntador",d:"A machine that carries skiers up a mountain.",g:1},
+{w:"Bindings",c:"Fixacions",d:"Devices that attach boots to skis or a snowboard.",g:1},
+{w:"Goggles",c:"Ulleres de protecció",d:"Glasses that protect your eyes from snow, wind and sunlight.",g:1},
+{w:"Helmet",c:"Casc",d:"Protective equipment worn on the head.",g:1},
+{w:"Snowshoes",c:"Raquetes de neu",d:"Equipment attached to boots to walk on deep snow.",g:1},
+{w:"Snowplough",c:"Pizzeta / cunya",d:"A skiing technique used to slow down or stop.",g:1},
+{w:"Avalanche",c:"Allau",d:"A large amount of snow falling rapidly down a mountain.",g:2},
+{w:"Avalanche beacon",c:"DVA",d:"A device used to locate people buried in an avalanche.",g:2},
+{w:"Blizzard",c:"Torb / tempesta de neu",d:"A severe snowstorm with strong winds.",g:2},
+{w:"Frostbite",c:"Congelació",d:"Damage to the skin caused by extreme cold.",g:2},
+{w:"Hypothermia",c:"Hipotèrmia",d:"A dangerous condition when the body becomes too cold.",g:2},
+{w:"Altitude",c:"Altitud",d:"The height of a place above sea level.",g:2},
+{w:"Off-piste",c:"Fora pista",d:"Skiing outside marked ski runs.",g:2},
+{w:"Visibility",c:"Visibilitat",d:"How far you can see in certain weather conditions.",g:2},
+{w:"Wind chill",c:"Sensació tèrmica",d:"How cold it feels because of the wind.",g:2},
+{w:"Layering",c:"Vestir-se per capes",d:"Wearing several layers of clothing to stay warm.",g:2}
+];
+const groups=["Mountain climbing and mountaineering","Winter sports and equipment","Snow, weather and mountain safety"];
+let deck=[],index=0,score=0,selected=null,answered=false,currentMode="type";
+const $=id=>document.getElementById(id);
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function start(){deck=shuffle(questions);index=0;score=0;$("score").textContent=score;$("game").style.display="block";$("finish").style.display="none";render()}
+function render(){
+ const q=deck[index];selected=null;answered=false;
+ $("counter").textContent=`QUESTION ${index+1} / ${deck.length}`;
+ $("progress").style.width=`${index/deck.length*100}%`;
+ $("category").textContent=groups[q.g];$("definition").textContent=q.d;
+ currentMode=index%2===0?"type":"choice";
+ $("mode").textContent=currentMode==="type"?"TYPE THE CORRECT ENGLISH WORD":"CHOOSE THE CORRECT ENGLISH WORD";
+ $("feedback").className="feedback";$("feedback").textContent="";
+ $("check").style.display="inline-block";$("next").style.display="none";
+ const area=$("answerArea");area.innerHTML="";
+ if(currentMode==="type"){
+  const row=document.createElement("div");row.className="answer-row";
+  const input=document.createElement("input");input.id="typed";input.type="text";input.autocomplete="off";input.placeholder="Type your answer here…";input.setAttribute("aria-label","Your answer");
+  input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!answered)checkAnswer()});
+  row.appendChild(input);area.appendChild(row);setTimeout(()=>input.focus(),40);
+ }else{
+  const opts=shuffle([q,...shuffle(questions.filter(x=>x.w!==q.w)).slice(0,3)]);
+  const grid=document.createElement("div");grid.className="options";
+  opts.forEach(o=>{const b=document.createElement("button");b.type="button";b.className="option";b.textContent=o.w;b.addEventListener("click",()=>{if(answered)return;selected=o.w;grid.querySelectorAll("button").forEach(x=>x.classList.remove("selected"));b.classList.add("selected")});grid.appendChild(b)});
+  area.appendChild(grid);
+ }
+}
+function checkAnswer(){
+ if(answered)return;
+ const q=deck[index];let answer="";
+ if(currentMode==="type"){answer=$("typed").value.trim();if(!answer){$("typed").focus();return}}
+ else {if(!selected){$("feedback").className="feedback bad";$("feedback").textContent="Choose an answer before checking.";return}answer=selected}
+ answered=true;
+ const correct=answer.toLowerCase().replace(/[\s-]/g,"")===q.w.toLowerCase().replace(/[\s-]/g,"");
+ if(correct){score++;$("score").textContent=score;$("feedback").className="feedback good";$("feedback").textContent="Correct! Well done."}
+ else{$("feedback").className="feedback bad";$("feedback").textContent=`Not quite. The correct answer is: ${q.w}.`}
+ if(currentMode==="type")$("typed").disabled=true;
+ document.querySelectorAll(".option").forEach(b=>{b.disabled=true;if(b.textContent===q.w)b.classList.add("selected")});
+ $("check").style.display="none";$("next").style.display="inline-block";
+}
+function next(){
+ index++;
+ if(index>=deck.length){$("game").style.display="none";$("finish").style.display="block";$("progress").style.width="100%";$("finalScore").textContent=score;
+ let msg=score===30?"Perfect score! You know all 30 key words.":score>=24?"Excellent work! You have a strong knowledge of this vocabulary.":score>=18?"Good job! Review the words you found difficult and try again.":"Keep practising! A second round will help you remember more of the vocabulary.";
+ $("finalMessage").textContent=msg;return}
+ render();
+}
+$("check").addEventListener("click",checkAnswer);$("next").addEventListener("click",next);
+$("restart").addEventListener("click",start);$("playAgain").addEventListener("click",start);
+start();
+</script>
+</body>
+</html>
